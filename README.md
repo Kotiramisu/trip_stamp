@@ -218,4 +218,9 @@ Googleから取得した情報の保存には利用規約上の制限がある�
 
 ## 画面遷移図
 
-画面遷移図: https://www.figma.com/design/GtDkVLNbtzBuhp4AFrRN14/%E7%84%A1%E9%A1%8C?m=auto&t=VtGXOqE6WJDLMGLS-7
+Figma: https://www.figma.com/design/GtDkVLNbtzBuhp4AFrRN14/%E7%84%A1%E9%A1%8C?m=auto&t=VtGXOqE6WJDLMGLS-7
+
+
+## ER図
+
+dbdiagram.io: https://dbdiagram.io/d/6b101ccb1307422b26436db7

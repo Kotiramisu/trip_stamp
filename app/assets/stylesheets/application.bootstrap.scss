@@ -1,2 +1,30 @@
 @import 'bootstrap/scss/bootstrap';
 @import 'bootstrap-icons/font/bootstrap-icons';
+
+:root {
+  --ivory: #F7F3EA;  // メイン背景
+  --sage: #DCE8D5;   // アクセント背景
+  --beige: #E8DCC8;  // 補助色
+  --brown: #705743;  // 文字・ボタン・ロゴ背景
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--brown);
+}
+
+.bg-sage {
+  background-color: var(--sage);
+}
+
+.btn-brown {
+  --bs-btn-color: var(--ivory);
+  --bs-btn-bg: var(--brown);
+  --bs-btn-border-color: var(--brown);
+  --bs-btn-hover-color: var(--ivory);
+  --bs-btn-hover-bg: #5a4535;
+  --bs-btn-hover-border-color: #5a4535;
+  --bs-btn-active-color: var(--ivory);
+  --bs-btn-active-bg: #5a4535;
+  --bs-btn-active-border-color: #5a4535;
+}

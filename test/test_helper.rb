@@ -11,5 +11,8 @@ module ActiveSupport
     fixtures :all
 
     # Add more helper methods to be used by all tests here...
+
+    # create(:user) のように短く書けるようにする
+    include FactoryBot::Syntax::Methods
   end
 end

@@ -48,6 +48,9 @@ group :development, :test do
 
   # テストデータを作る道具
   gem "factory_bot_rails"
+
+  # テストのカバレッジを測る道具
+  gem "simplecov", require: false
 end
 
 group :development do

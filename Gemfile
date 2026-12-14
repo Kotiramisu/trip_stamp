@@ -39,6 +39,10 @@ gem "bootsnap", require: false
 # ユーザー認証（登録・ログイン）の機能を追加する
 gem "devise"
 
+# Railsとのエラーメッセージなどを日本語にする
+gem "rails-i18n"
+gem "devise-i18n"
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

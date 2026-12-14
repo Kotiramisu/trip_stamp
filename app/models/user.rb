@@ -3,6 +3,6 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
-  # ユーザー名は入力必須
-  validates :username, presence: true
+  # ユーザー名は入力必須で、20文字まで
+  validates :username, presence: true, length: { maximum: 20 }
 end

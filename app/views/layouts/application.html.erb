@@ -6,7 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
+    
     <%= yield :head %>
 
     <link rel="manifest" href="/manifest.json">
@@ -18,6 +18,12 @@
   </head>
 
   <body>
+    <% if notice %>
+      <div class="alert alert-success m-3"><%= notice %></div>
+    <% end %>
+    <% if alert %>
+      <div class="alert alert-danger m-3"><%= alert %></div>
+    <% end %>
     <%= yield %>
   </body>
 </html>

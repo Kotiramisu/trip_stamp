@@ -1,6 +1,15 @@
 ja:
   activerecord:
+    models:
+      trip_plan: 旅プラン
     attributes:
       user:
         username: ユーザー名
         email: メールアドレス
+      trip_plan:
+        title: タイトル
+        budget: 予算
+        days: 旅行日数
+        visited_year: 訪問した年
+        visited_month: 訪問した月
+        body: 本文

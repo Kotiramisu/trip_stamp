@@ -5,6 +5,7 @@
   <% end %>
 
   <nav class="d-flex align-items-center gap-3">
+    <%= link_to "プラン一覧", trip_plans_path, class: "text-decoration-none", style: "color: var(--brown);" %>
     <% if user_signed_in? %>
         <%= link_to "投稿する", new_trip_plan_path, class: "text-decoration-none", style: "color: var(--brown);" %>
       <span><%= current_user.username %> さん</span>

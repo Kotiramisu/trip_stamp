@@ -29,7 +29,7 @@ class TripPlanCreationTest < ActionDispatch::IntegrationTest
       post trip_plans_path, params: { trip_plan: @valid_params }
     end
 
-    assert_redirected_to root_path
+    assert_redirected_to trip_plan_path(TripPlan.last)
   end
 
   test "タイトルが空だと投稿されず、エラーが表示される" do

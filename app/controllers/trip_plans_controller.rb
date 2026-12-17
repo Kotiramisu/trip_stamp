@@ -1,10 +1,15 @@
 class TripPlansController < ApplicationController
   # ログインしていない人は、ログイン画面に移動させる
-  before_action :authenticate_user!, except: [ :index ]
+  before_action :authenticate_user!, except: [ :index, :show ]
 
   def index
     # 投稿者もまとめて読み込み、新しい順に並べる
     @trip_plans = TripPlan.includes(:user).order(created_at: :desc).page(params[:page]).per(9)
+  end
+
+  def show
+    # URLのidに対応するプランを1件取り出す
+    @trip_plan = TripPlan.find(params[:id])
   end
 
   def new
@@ -15,8 +20,7 @@ class TripPlansController < ApplicationController
     @trip_plan = current_user.trip_plans.build(trip_plan_params)
 
     if @trip_plan.save
-      redirect_to root_path, notice: "旅プランを投稿しました"
-    else
+      redirect_to trip_plan_path(@trip_plan), notice: "旅プランを投稿しました"    else
       render :new, status: :unprocessable_content
     end
   end

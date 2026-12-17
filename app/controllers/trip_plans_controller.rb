@@ -1,6 +1,8 @@
 class TripPlansController < ApplicationController
   # ログインしていない人は、ログイン画面に移動させる
   before_action :authenticate_user!, except: [ :index, :show ]
+  # 編集と更新の前に、自分のプランを取り出しておく
+  before_action :set_my_trip_plan, only: [ :edit, :update ]
 
   def index
     # 投稿者もまとめて読み込み、新しい順に並べる
@@ -20,12 +22,29 @@ class TripPlansController < ApplicationController
     @trip_plan = current_user.trip_plans.build(trip_plan_params)
 
     if @trip_plan.save
-      redirect_to trip_plan_path(@trip_plan), notice: "旅プランを投稿しました"    else
+      redirect_to trip_plan_path(@trip_plan), notice: "旅プランを投稿しました"
+    else
       render :new, status: :unprocessable_content
     end
   end
 
+  def edit
+  end
+
+  def update
+    if @trip_plan.update(trip_plan_params)
+      redirect_to trip_plan_path(@trip_plan), notice: "旅プランを更新しました"
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
+
   private
+
+  # ログイン中のユーザーが投稿したプランの中から探す
+  def set_my_trip_plan
+    @trip_plan = current_user.trip_plans.find(params[:id])
+  end
 
   # フォームから受け取っていい項目を限定する
   def trip_plan_params

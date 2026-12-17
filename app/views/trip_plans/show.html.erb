@@ -24,5 +24,10 @@
     <p>感想はまだ書かれていません。</p>
   <% end %>
 
-  <%= link_to "一覧に戻る", trip_plans_path, class: "btn btn-brown mt-4" %>
+  <div class="d-flex gap-2 mt-4">
+    <%= link_to "一覧に戻る", trip_plans_path, class: "btn btn-brown" %>
+    <% if current_user == @trip_plan.user %>
+      <%= link_to "編集する", edit_trip_plan_path(@trip_plan), class: "btn btn-outline-secondary" %>
+    <% end %>
+  </div>
 </div>

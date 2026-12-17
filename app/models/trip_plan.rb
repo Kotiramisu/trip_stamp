@@ -1,5 +1,7 @@
 class TripPlan < ApplicationRecord
   belongs_to :user
+  has_many :trip_plan_spots, -> { order(:visit_order) }, dependent: :destroy
+  has_many :spots, through: :trip_plan_spots
 
   validates :title, presence: true, length: { maximum: 50 }
   validates :budget, presence: true,

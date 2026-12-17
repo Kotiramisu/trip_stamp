@@ -13,3 +13,10 @@ ja:
         visited_year: 訪問した年
         visited_month: 訪問した月
         body: 本文
+  views:
+    pagination:
+      first: "最初"
+      last: "最後"
+      previous: "前"
+      next: "次"
+      truncate: "..."

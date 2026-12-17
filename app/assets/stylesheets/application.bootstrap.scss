@@ -6,6 +6,7 @@
   --sage: #DCE8D5;   // アクセント背景
   --beige: #E8DCC8;  // 補助色
   --brown: #705743;  // 文字・ボタン・ロゴ背景
+  --sage-dark: #56704A; // 文字に使う濃いセージ
 }
 
 body {
@@ -27,4 +28,24 @@ body {
   --bs-btn-active-color: var(--ivory);
   --bs-btn-active-bg: #5a4535;
   --bs-btn-active-border-color: #5a4535;
+}
+
+// ページ番号は、枠や背景をなくして文字だけにする
+.pagination {
+  --bs-pagination-border-width: 0;
+  --bs-pagination-bg: transparent;
+  --bs-pagination-color: var(--sage-dark);
+  --bs-pagination-hover-bg: transparent;
+  --bs-pagination-hover-color: var(--sage-dark);
+  --bs-pagination-focus-bg: transparent;
+  --bs-pagination-focus-color: var(--sage-dark);
+  --bs-pagination-active-bg: transparent;
+  --bs-pagination-active-color: var(--brown);
+}
+
+// 今いるページは、太字と下線で示す
+.pagination .active .page-link {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }

@@ -1,0 +1,29 @@
+<div class="container py-5">
+  <h1 class="h3 fw-bold text-center mb-4">旅プラン一覧</h1>
+
+  <% if @trip_plans.empty? %>
+    <p class="text-center">まだ投稿がありません。</p>
+  <% else %>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <% @trip_plans.each do |trip_plan| %>
+        <div class="col">
+          <div class="card h-100">
+            <div class="bg-sage text-center py-4 card-img-top">
+              <%= image_tag "trip-stamp-logo.svg", alt: "", width: 72, class: "rounded-3" %>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title h5 fw-bold"><%= trip_plan.title %></h2>
+              <p class="card-text mb-1">予算：<%= number_with_delimiter(trip_plan.budget) %>円／<%= trip_plan.days %>日間</p>
+              <p class="card-text mb-1">訪問：<%= trip_plan.visited_year %>年<%= trip_plan.visited_month %>月</p>
+              <p class="card-text small">投稿者：<%= trip_plan.user.username %></p>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+      <%= paginate @trip_plans %>
+    </div>
+  <% end %>
+</div>

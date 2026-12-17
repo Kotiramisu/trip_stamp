@@ -28,6 +28,7 @@
     <%= link_to "一覧に戻る", trip_plans_path, class: "btn btn-brown" %>
     <% if current_user == @trip_plan.user %>
       <%= link_to "編集する", edit_trip_plan_path(@trip_plan), class: "btn btn-outline-secondary" %>
+      <%= button_to "削除する", trip_plan_path(@trip_plan), method: :delete, class: "btn btn-outline-danger", form: { data: { turbo_confirm: "このプランを削除しますか？元に戻せません。" } } %>
     <% end %>
   </div>
 </div>

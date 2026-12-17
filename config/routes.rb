@@ -13,6 +13,6 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "static_pages#top"
 
-  # 旅プランの一覧（index）、投稿画面（new）、保存処理（create）
-  resources :trip_plans, only: [ :index, :show, :new, :create, :edit, :update ]
+  # 旅プラン
+  resources :trip_plans
 end

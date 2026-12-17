@@ -1,8 +1,8 @@
 class TripPlansController < ApplicationController
   # ログインしていない人は、ログイン画面に移動させる
   before_action :authenticate_user!, except: [ :index, :show ]
-  # 編集と更新の前に、自分のプランを取り出しておく
-  before_action :set_my_trip_plan, only: [ :edit, :update ]
+  # 先に、自分のプランを取り出しておく
+  before_action :set_my_trip_plan, only: [ :edit, :update, :destroy ]
 
   def index
     # 投稿者もまとめて読み込み、新しい順に並べる
@@ -37,6 +37,11 @@ class TripPlansController < ApplicationController
     else
       render :edit, status: :unprocessable_content
     end
+  end
+
+  def destroy
+    @trip_plan.destroy!
+    redirect_to trip_plans_path, notice: "旅プランを削除しました", status: :see_other
   end
 
   private

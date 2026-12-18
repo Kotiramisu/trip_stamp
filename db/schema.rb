@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_125540) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_143138) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -45,6 +45,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_125540) do
     t.integer "cost"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "transport_cost"
     t.index ["spot_id"], name: "index_trip_plan_spots_on_spot_id"
     t.index ["trip_plan_id"], name: "index_trip_plan_spots_on_trip_plan_id"
   end

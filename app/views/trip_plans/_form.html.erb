@@ -1,4 +1,4 @@
-<%= form_with model: @trip_plan do |f| %>
+<%= form_with model: @trip_plan, data: { controller: "spots" }, html: { novalidate: true } do |f| %>
   <%= render "devise/shared/error_messages", resource: @trip_plan %>
 
   <div class="mb-3">
@@ -6,30 +6,46 @@
     <%= f.text_field :title, class: "form-control", placeholder: "例：京都の寺めぐり1泊2日" %>
   </div>
 
-  <div class="mb-3">
-    <%= f.label :budget, "予算（1人あたり・円）", class: "form-label" %>
-    <%= f.number_field :budget, min: 0, class: "form-control" %>
+  <div class="row g-2 mb-3">
+    <div class="col-4">
+      <%= f.select :days, (1..14).map { |day| [ "#{day}日間", day ] }, { include_blank: "旅行日数" }, class: "form-select", "aria-label": "旅行日数" %>
+    </div>
+    <div class="col-4">
+      <%= f.select :visited_year, (2000..Date.current.year).to_a.reverse.map { |year| [ "#{year}年", year ] }, { include_blank: "訪問年" }, class: "form-select", "aria-label": "訪問年" %>
+    </div>
+    <div class="col-4">
+      <%= f.select :visited_month, (1..12).map { |month| [ "#{month}月", month ] }, { include_blank: "訪問月" }, class: "form-select", "aria-label": "訪問月" %>
+    </div>
   </div>
 
-  <div class="mb-3">
-    <%= f.label :days, "旅行日数", class: "form-label" %>
-    <%= f.select :days, (1..14).map { |day| [ "#{day}日", day ] }, { include_blank: "選択してください" }, class: "form-select" %>
+  <h2 class="h5 fw-bold mt-4">訪れたスポット</h2>
+  <p class="small">行った順に入力してください。移動手段と移動の金額は、<strong>前の場所からそのスポットまで</strong>の分です。</p>
+  
+  <div data-spots-target="rows">
+    <%= f.fields_for :trip_plan_spots do |spot_form| %>
+      <%= render "spot_fields", f: spot_form %>
+    <% end %>
   </div>
 
-  <div class="row mb-3">
-    <div class="col">
-      <%= f.label :visited_year, class: "form-label" %>
-      <%= f.select :visited_year, (2000..Date.current.year).to_a.reverse.map { |year| [ "#{year}年", year ] }, { include_blank: "選択してください" }, class: "form-select" %>
+  <template data-spots-target="template">
+    <%= f.fields_for :trip_plan_spots, TripPlanSpot.new, child_index: "NEW_RECORD" do |spot_form| %>
+      <%= render "spot_fields", f: spot_form %>
+    <% end %>
+  </template>
+
+  <button type="button" class="btn btn-outline-secondary w-100 mb-4" data-action="spots#add">＋ スポットを追加</button>
+
+  <div class="mb-3">
+    <div class="input-group">
+      <span class="input-group-text">予算（1人）</span>
+      <%= f.number_field :budget, min: 0, step: 100, class: "form-control", "aria-label": "予算（1人あたり・円）", data: { spots_target: "budget" } %>
+      <span class="input-group-text">円</span>
     </div>
-    <div class="col">
-      <%= f.label :visited_month, class: "form-label" %>
-      <%= f.select :visited_month, (1..12).map { |month| [ "#{month}月", month ] }, { include_blank: "選択してください" }, class: "form-select" %>
-    </div>
+    <div class="form-text">スポット費用と移動費用の合計が自動で入ります。</div>
   </div>
 
   <div class="mb-4">
-    <%= f.label :body, "本文（任意）", class: "form-label" %>
-    <%= f.text_area :body, rows: 6, class: "form-control" %>
+    <%= f.text_area :body, rows: 6, class: "form-control", placeholder: "感想・アドバイス（任意）", "aria-label": "感想・アドバイス" %>
   </div>
 
   <%= f.submit submit_label, class: "btn btn-brown w-100" %>

@@ -13,6 +13,13 @@ ja:
         visited_year: 訪問した年
         visited_month: 訪問した月
         body: 本文
+      trip_plan/trip_plan_spots:
+        spot_name: スポット名
+        day_number: 何日目
+        stay_duration: 滞在時間
+        transport: 移動手段
+        cost: 費用
+        transport_cost: 移動費用
   views:
     pagination:
       first: "最初"

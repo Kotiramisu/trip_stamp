@@ -3,6 +3,12 @@ class TripPlan < ApplicationRecord
   has_many :trip_plan_spots, -> { order(:visit_order) }, dependent: :destroy
   has_many :spots, through: :trip_plan_spots
 
+  # プランと一緒にスポットも保存する。何も書かれていない新しい欄は無視する
+  accepts_nested_attributes_for :trip_plan_spots, allow_destroy: true,
+    reject_if: ->(attributes) { attributes["id"].blank? && attributes.except("_destroy").values.all?(&:blank?) }
+
+  before_validation :number_spots, :fill_budget
+
   validates :title, presence: true, length: { maximum: 50 }
   validates :budget, presence: true,
                      numericality: { only_integer: true, greater_than_or_equal_to: 0 }
@@ -13,4 +19,22 @@ class TripPlan < ApplicationRecord
   validates :visited_month, presence: true,
                             inclusion: { in: 1..12 }
   validates :body, length: { maximum: 2000 }
+
+  private
+
+  # 削除予定ではないスポットだけを取り出す
+  def active_spots
+    trip_plan_spots.reject(&:marked_for_destruction?)
+  end
+
+  # フォームに並んだ順に、訪問順を1, 2, 3…と振る
+  def number_spots
+    active_spots.each.with_index(1) { |record, order| record.visit_order = order }
+  end
+
+  # 予算が空欄なら、スポット費用の合計を入れる
+  def fill_budget
+    costs = active_spots.flat_map { |record| [ record.cost, record.transport_cost ] }.compact
+    self.budget = costs.sum if budget.blank? && costs.any?
+  end
 end

@@ -1,21 +1,58 @@
 <div class="container py-5" style="max-width: 720px;">
-  <h1 class="h3 fw-bold mb-2"><%= @trip_plan.title %></h1>
-  <p class="small mb-4">
-    投稿者：<%= @trip_plan.user.username %>（<%= @trip_plan.created_at.strftime("%Y年%-m月%-d日") %>投稿）
-  </p>
+  <div class="mb-4">
+        <h1 class="h3 fw-bold mb-1"><%= @trip_plan.title %></h1>
+    <p class="small mb-3">
+      投稿者：<%= @trip_plan.user.username %>（<%= @trip_plan.created_at.strftime("%Y年%-m月%-d日") %>投稿）
+    </p>
 
-  <div class="bg-sage rounded-4 p-4 mb-4">
-    <dl class="row mb-0">
-      <dt class="col-4">予算（1人）</dt>
-      <dd class="col-8"><%= number_with_delimiter(@trip_plan.budget) %>円</dd>
-
-      <dt class="col-4">旅行日数</dt>
-      <dd class="col-8"><%= @trip_plan.days %>日間</dd>
-
-      <dt class="col-4">訪問時期</dt>
-      <dd class="col-8 mb-0"><%= @trip_plan.visited_year %>年<%= @trip_plan.visited_month %>月</dd>
+    <dl class="row row-cols-3 g-2 mb-0">
+      <div class="col">
+        <dt class="small">予算（1人）</dt>
+        <dd class="fw-bold mb-0"><%= number_with_delimiter(@trip_plan.budget) %>円</dd>
+      </div>
+      <div class="col">
+        <dt class="small">旅行日数</dt>
+        <dd class="fw-bold mb-0"><%= @trip_plan.days %>日間</dd>
+      </div>
+      <div class="col">
+        <dt class="small">訪問時期</dt>
+        <dd class="fw-bold mb-0"><%= @trip_plan.visited_year %>年<%= @trip_plan.visited_month %>月</dd>
+      </div>
     </dl>
   </div>
+
+  <% if @trip_plan.trip_plan_spots.any? %>
+    <h2 class="h5 fw-bold">訪れたスポット</h2>
+    <% by_day = @trip_plan.trip_plan_spots.to_a.each.with_index(1).group_by { |record, _number| record.day_number || 1 } %>
+
+    <div class="row <%= by_day.size > 1 ? "row-cols-1 row-cols-md-2" : "row-cols-1" %> g-3 mb-4">
+      <% by_day.sort.each do |day, records| %>
+        <div class="col">
+          <h3 class="h6 fw-bold"><%= day %>日目</h3>
+                  <% records.each do |record, number| %>
+            <% if number > 1 || record.transport.present? || record.transport_cost %>
+              <div class="small text-center mb-2">
+                ↓　<%= record.transport %>
+                <% if record.transport_cost %>
+                  <%= number_with_delimiter(record.transport_cost) %>円
+                <% end %>
+              </div>
+            <% end %>
+
+            <div class="bg-sage rounded-4 p-3 mb-2">
+              <div class="fw-bold"><%= number %>. <%= record.spot.name %></div>
+              <div class="small">
+                <%= [
+                      record.stay_duration && "滞在：#{record.stay_duration}分",
+                      record.cost && "費用：#{number_with_delimiter(record.cost)}円"
+                    ].compact.join("／") %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
 
   <h2 class="h5 fw-bold">感想・アドバイス</h2>
   <% if @trip_plan.body.present? %>

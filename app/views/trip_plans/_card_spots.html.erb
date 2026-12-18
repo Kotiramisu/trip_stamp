@@ -1,0 +1,25 @@
+<% records = trip_plan.trip_plan_spots.to_a %>
+<% by_day = records.group_by { |record| record.day_number || 1 } %>
+<% days = by_day.keys.any? { |day| day >= 2 } ? [ 1, 2 ] : by_day.keys %>
+
+<% if records.any? %>
+  <div class="row g-2 small mb-2">
+    <% days.each do |day| %>
+      <div class="col">
+        <% if days.size > 1 %>
+          <div class="fw-bold"><%= day %>日目</div>
+        <% end %>
+        <ol class="ps-3 mb-0">
+          <% by_day.fetch(day, []).first(5).each do |record| %>
+            <li><%= record.spot.name %></li>
+          <% end %>
+        </ol>
+      </div>
+    <% end %>
+  </div>
+
+  <% hidden_count = records.size - days.sum { |day| by_day.fetch(day, []).first(5).size } %>
+  <% if hidden_count > 0 %>
+    <p class="small mb-2">ほか<%= hidden_count %>件</p>
+  <% end %>
+<% end %>

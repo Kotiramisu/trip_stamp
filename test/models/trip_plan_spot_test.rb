@@ -28,7 +28,7 @@ class TripPlanSpotTest < ActiveSupport::TestCase
 
     assert_difference "TripPlanSpot.count", -1 do
       assert_no_difference "Spot.count" do
-        record.trip_plan.destroy!
+        record.trip_plan.reload.destroy!
       end
     end
   end

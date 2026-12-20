@@ -131,3 +131,8 @@ body {
   font-size: 1.15rem;
   font-weight: 700;
 }
+
+// 一覧の検索欄の中のボタンは、白にそろえる（選んだものは今までどおり茶色）
+.search-form .btn-chip {
+  background-color: #fff;
+}

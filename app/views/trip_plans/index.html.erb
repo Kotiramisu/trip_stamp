@@ -26,7 +26,7 @@
 
     <% if @trip_plans.empty? %>
     <p class="text-center">
-      <%= params[:prefecture_ids].present? ? "条件に合うプランが見つかりませんでした。" : "まだ投稿がありません。" %>
+      <%= params.slice(:prefecture_ids, :tag_ids, :budget, :days).values.any?(&:present?) ? "条件に合うプランが見つかりませんでした。" : "まだ投稿がありません。" %>
     </p>
   <% else %>
     <div class="row row-cols-1 row-cols-md-3 g-4">

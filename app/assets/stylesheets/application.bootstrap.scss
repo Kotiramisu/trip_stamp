@@ -49,3 +49,37 @@ body {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
+
+
+// 都道府県の選択ボタン（押すと茶色になる）
+.btn-chip {
+  background-color: var(--ivory);
+  border: 1px solid var(--beige);
+  color: var(--brown);
+}
+
+.btn-check:checked + .btn-chip {
+  background-color: var(--brown);
+  border-color: var(--brown);
+  color: #fff;
+}
+
+
+// 都道府県を1つでも選んだ地方のボタンは、茶色にして分かるようにする
+.region-dropdown:has(.btn-check:checked) > .btn-chip {
+  background-color: var(--brown);
+  border-color: var(--brown);
+  color: #fff;
+}
+
+
+// 都道府県やタグを表す、丸い縁取りのラベル
+.pill {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border: 1px solid var(--brown);
+  border-radius: 50rem;
+  color: var(--brown);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}

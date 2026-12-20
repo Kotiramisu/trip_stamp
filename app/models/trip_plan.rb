@@ -25,6 +25,12 @@ class TripPlan < ApplicationRecord
   validates :body, length: { maximum: 2000 }
   validates :prefectures, presence: true
 
+  # 選んだ都道府県のどれか1つでも含むプランに絞る（未選択なら絞らない）
+  scope :by_prefectures, ->(ids) {
+    ids = Array(ids).compact_blank
+    ids.empty? ? all : where(id: TripPlanPrefecture.where(prefecture_id: ids).select(:trip_plan_id))
+  }
+
   private
 
   # 削除予定ではないスポットだけを取り出す

@@ -43,4 +43,71 @@ class TripPlanSearchIntegrationTest < ActionDispatch::IntegrationTest
 
     assert_select "p", text: /条件に合うプランが見つかりませんでした/
   end
+
+  test "タグで絞り込める" do
+    gourmet = create(:tag, name: "グルメ")
+    nature = create(:tag, name: "自然")
+    @kyoto_plan.tags = [ gourmet ]
+    @osaka_plan.tags = [ nature ]
+
+    get trip_plans_path, params: { tag_ids: [ gourmet.id ] }
+
+    assert_select "h2", text: "京都の旅"
+    assert_select "h2", text: "大阪の旅", count: 0
+  end
+
+  test "予算で絞り込める" do
+    @kyoto_plan.update!(budget: 20_000)
+    @osaka_plan.update!(budget: 50_000)
+
+    get trip_plans_path, params: { budget: 30_000 }
+
+    assert_select "h2", text: "京都の旅"
+    assert_select "h2", text: "大阪の旅", count: 0
+  end
+
+  test "予算でoverを選ぶと、8万円を超えるプランだけ表示される" do
+    @osaka_plan.update!(budget: 90_000)
+
+    get trip_plans_path, params: { budget: "over" }
+
+    assert_select "h2", text: "大阪の旅"
+    assert_select "h2", text: "京都の旅", count: 0
+  end
+
+  test "日数で絞り込める" do
+    @kyoto_plan.update!(days: 1)
+    @osaka_plan.update!(days: 3)
+
+    get trip_plans_path, params: { days: 1 }
+
+    assert_select "h2", text: "京都の旅"
+    assert_select "h2", text: "大阪の旅", count: 0
+  end
+
+  test "複数の条件は、すべてに合うプランだけが表示される" do
+    @kyoto_plan.update!(budget: 20_000)
+    @osaka_plan.update!(budget: 20_000)
+
+    get trip_plans_path, params: { prefecture_ids: [ @kyoto.id ], budget: 30_000 }
+
+    assert_select "h2", text: "京都の旅"
+    assert_select "h2", text: "大阪の旅", count: 0
+  end
+
+  test "予算だけで検索して0件のときも、見つからないメッセージが表示される" do
+    @kyoto_plan.update!(budget: 50_000)
+    @osaka_plan.update!(budget: 50_000)
+
+    get trip_plans_path, params: { budget: 10_000 }
+
+    assert_select "p", text: /条件に合うプランが見つかりませんでした/
+  end
+
+  test "検索後も、予算と日数の選択が残る" do
+    get trip_plans_path, params: { budget: 30_000, days: 2 }
+
+    assert_select "select[name=budget] option[selected][value='30000']"
+    assert_select "select[name=days] option[selected][value='2']"
+  end
 end

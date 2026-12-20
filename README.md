@@ -195,16 +195,25 @@ MVPリリースでは地域を選択後にテーマタグ、予算、旅行日�
 
 ## 10. 技術スタック
 
-### 10-1. 使用予定の技術
+### 10-1. 使用技術
 
-- フレームワーク：Ruby on Rails
-- DB：PostgreSQL / Neon
-- デプロイ先：Render
-- 使用予定ライブラリ：
-- Devise（ユーザー認証）
-- Active Storage（画像アップロード）
-- Google Maps JavaScript API（地図表示）（本リリース）
-- Google Places API（スポット検索・情報取得）（本リリース）
+- 言語・フレームワーク：Ruby 3.3 / Ruby on Rails 8.1
+- DB：PostgreSQL（開発）/ Neon（本番）
+- フロントエンド：Bootstrap 5 / Hotwire（Turbo・Stimulus）/ esbuild / Sass
+- ライブラリ：
+  - Devise（ユーザー認証）
+  - Active Storage（画像アップロード）
+  - kaminari（ページネーション）
+  - rails-i18n / devise-i18n（日本語化）
+- 画像ストレージ：Cloudflare R2（本番）
+- テスト・品質管理：Minitest / FactoryBot / SimpleCov / RuboCop
+- CI：GitHub Actions
+- 開発環境：Docker Compose
+- デプロイ先：Render（Docker）
+
+#### 本リリースで追加予定
+- Google Maps JavaScript API（地図表示）
+- Google Places API（スポット検索・情報取得）
 
 ---
 

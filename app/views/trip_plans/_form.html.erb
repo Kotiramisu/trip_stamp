@@ -9,7 +9,17 @@
   <div class="mb-3">
     <%= f.label :image, class: "form-label" %>
     <%= f.file_field :image, class: "form-control", accept: "image/jpeg,image/png,image/webp" %>
-    <div class="form-text">JPEG・PNG・WebP、5MBまで。旅の写真を1枚選べます（任意）。</div>
+    <div class="form-text">JPEG・PNG・WebP、5MBまで。旅の写真を1枚選べます（任意）。    
+    </div>
+        <% if @trip_plan.persisted? && @trip_plan.image.attached? %>
+      <div class="mt-2">
+        <%= image_tag @trip_plan.image, alt: "現在の画像", class: "rounded-3", style: "max-height: 120px;" %>
+        <div class="form-check mt-1">
+          <%= check_box_tag :remove_image, "1", false, id: "remove_image", class: "form-check-input" %>
+          <%= label_tag :remove_image, "この画像を削除する", class: "form-check-label" %>
+        </div>
+      </div>
+    <% end %>
   </div>
 
   <div class="row g-2 mb-3">

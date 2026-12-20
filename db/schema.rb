@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_060342) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_080323) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -60,6 +60,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_060342) do
     t.index ["trip_plan_id"], name: "index_trip_plan_spots_on_trip_plan_id"
   end
 
+  create_table "trip_plan_tags", force: :cascade do |t|
+    t.bigint "trip_plan_id", null: false
+    t.bigint "tag_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["tag_id"], name: "index_trip_plan_tags_on_tag_id"
+    t.index ["trip_plan_id", "tag_id"], name: "index_trip_plan_tags_on_trip_plan_id_and_tag_id", unique: true
+    t.index ["trip_plan_id"], name: "index_trip_plan_tags_on_trip_plan_id"
+  end
+
   create_table "trip_plans", force: :cascade do |t|
     t.string "title", null: false
     t.integer "budget", null: false
@@ -90,5 +100,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_060342) do
   add_foreign_key "trip_plan_prefectures", "trip_plans"
   add_foreign_key "trip_plan_spots", "spots"
   add_foreign_key "trip_plan_spots", "trip_plans"
+  add_foreign_key "trip_plan_tags", "tags"
+  add_foreign_key "trip_plan_tags", "trip_plans"
   add_foreign_key "trip_plans", "users"
 end

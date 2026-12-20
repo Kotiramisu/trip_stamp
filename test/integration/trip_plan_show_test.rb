@@ -8,8 +8,8 @@ class TripPlanShowTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h1", "金沢の食べ歩き"
-    assert_select "dd", "45,000円"
-    assert_select "dd", "3日間"
+    assert_select ".info-card-value", "45,000円"
+    assert_select ".info-card-value", "3日間"
   end
 
   test "感想が空のときは、メッセージを表示する" do

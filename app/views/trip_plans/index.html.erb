@@ -51,8 +51,11 @@
                 <h2 class="card-title h5 fw-bold mb-0"><%= link_to trip_plan.title, trip_plan_path(trip_plan), class: "stretched-link text-decoration-none", style: "color: var(--brown);" %></h2>
                 <span class="small text-nowrap"><%= trip_plan.visited_year %>年<%= trip_plan.visited_month %>月</span>
               </div>
-              <p class="card-text mb-2">予算：<%= number_with_delimiter(trip_plan.budget) %>円／<%= trip_plan.days %>日間</p>
-              <%= render "card_spots", trip_plan: trip_plan %>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="pill pill-info">予算 <%= number_with_delimiter(trip_plan.budget) %>円</span>
+                <span class="pill pill-info"><%= trip_plan.days %>日間</span>
+              </div>
+                <%= render "card_spots", trip_plan: trip_plan %>
               <% tags = trip_plan.tags.sort_by(&:id) %>
               <div class="mt-auto">
                 <% if tags.any? %>

@@ -21,6 +21,7 @@ class TripPlan < ApplicationRecord
   validates :visited_month, presence: true,
                             inclusion: { in: 1..12 }
   validates :body, length: { maximum: 2000 }
+  validates :prefectures, presence: true
 
   private
 

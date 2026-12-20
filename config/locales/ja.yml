@@ -13,6 +13,7 @@ ja:
         visited_year: 訪問した年
         visited_month: 訪問した月
         body: 本文
+        prefectures: 都道府県
       trip_plan/trip_plan_spots:
         spot_name: スポット名
         day_number: 何日目

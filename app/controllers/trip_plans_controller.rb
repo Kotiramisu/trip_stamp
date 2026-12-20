@@ -16,7 +16,7 @@ class TripPlansController < ApplicationController
 
   def show
     # URLのidに対応するプランを1件取り出す
-    @trip_plan = TripPlan.includes(:prefectures, :tags, trip_plan_spots: :spot).find(params[:id])
+    @trip_plan = TripPlan.with_attached_image.includes(:prefectures, :tags, trip_plan_spots: :spot).find(params[:id])
   end
 
   def new

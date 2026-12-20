@@ -1,0 +1,12 @@
+<%# タグを選ぶドロップダウンの部品。name：入力欄の名前、selected_ids：選択済みのID %>
+<div class="dropdown region-dropdown">
+  <button type="button" class="btn btn-sm btn-chip dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">タグを選ぶ</button>
+  <div class="dropdown-menu p-2" style="min-width: 280px;">
+    <div class="d-flex flex-wrap gap-1">
+      <% Tag.order(:id).each do |tag| %>
+        <%= check_box_tag name, tag.id, selected_ids.include?(tag.id), id: "tag_#{tag.id}", class: "btn-check" %>
+        <%= label_tag "tag_#{tag.id}", tag.name, class: "btn btn-sm btn-chip" %>
+      <% end %>
+    </div>
+  </div>
+</div>

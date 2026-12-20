@@ -1,10 +1,24 @@
 <div class="container py-5">
   <h1 class="h3 fw-bold text-center mb-4">旅プラン一覧</h1>
 
-  <%= form_with url: trip_plans_path, method: :get, class: "bg-sage rounded-3 p-3 mb-4" do %>
-    <p class="fw-bold mb-2">都道府県で探す</p>
-    <%= render "prefecture_picker", name: "prefecture_ids[]", selected_ids: Array(params[:prefecture_ids]).map(&:to_i) %>
-    <div class="mt-3">
+      <%= form_with url: trip_plans_path, method: :get, class: "bg-sage rounded-3 p-3 mb-4" do %>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <%= render "prefecture_picker", name: "prefecture_ids[]", selected_ids: Array(params[:prefecture_ids]).map(&:to_i) %>
+      <%= render "tag_picker", name: "tag_ids[]", selected_ids: Array(params[:tag_ids]).map(&:to_i) %>
+      <%= select_tag :budget,
+            options_for_select(
+              [ [ "予算（指定なし）", "" ] ] +
+              (1..8).map { |man| [ "#{man}万円以下", man * 10_000 ] } +
+              [ [ "8万円超", "over" ] ],
+              params[:budget]
+            ),
+            class: "form-select form-select-sm w-auto", "aria-label": "予算" %>
+      <%= select_tag :days,
+            options_for_select(
+              [ [ "日数（指定なし）", "" ], [ "1日間", 1 ], [ "2日間", 2 ], [ "3日間", 3 ], [ "#{TripPlan::LONG_DAYS}日以上", TripPlan::LONG_DAYS ] ],
+              params[:days]
+            ),
+            class: "form-select form-select-sm w-auto", "aria-label": "旅行日数" %>
       <%= submit_tag "検索する", name: nil, class: "btn btn-sm btn-brown" %>
       <%= link_to "条件をクリア", trip_plans_path, class: "btn btn-sm btn-link" %>
     </div>
@@ -12,7 +26,7 @@
 
     <% if @trip_plans.empty? %>
     <p class="text-center">
-      <%= params[:prefecture_ids].present? ? "条件に合うプランが見つかりませんでした。" : "まだ投稿がありません。" %>
+      <%= params.slice(:prefecture_ids, :tag_ids, :budget, :days).values.any?(&:present?) ? "条件に合うプランが見つかりませんでした。" : "まだ投稿がありません。" %>
     </p>
   <% else %>
     <div class="row row-cols-1 row-cols-md-3 g-4">

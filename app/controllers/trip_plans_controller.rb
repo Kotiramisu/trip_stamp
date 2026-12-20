@@ -7,8 +7,11 @@ class TripPlansController < ApplicationController
   def index
     # 検索条件があれば絞り込み、投稿者もまとめて読み込み、新しい順に並べる
     @trip_plans = TripPlan.by_prefectures(params[:prefecture_ids])
-    .includes(:user, :prefectures, :tags, trip_plan_spots: :spot)
-    .order(created_at: :desc).page(params[:page]).per(9)
+      .by_tags(params[:tag_ids])
+      .by_budget(params[:budget])
+      .by_days(params[:days])
+      .includes(:user, :prefectures, :tags, trip_plan_spots: :spot)
+      .order(created_at: :desc).page(params[:page]).per(9)
   end
 
   def show

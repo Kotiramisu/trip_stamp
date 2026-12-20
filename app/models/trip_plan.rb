@@ -31,6 +31,30 @@ class TripPlan < ApplicationRecord
     ids.empty? ? all : where(id: TripPlanPrefecture.where(prefecture_id: ids).select(:trip_plan_id))
   }
 
+  # 選んだタグのどれか1つでも含むプランに絞る（未選択なら絞らない）
+  scope :by_tags, ->(ids) {
+    ids = Array(ids).compact_blank
+    ids.empty? ? all : where(id: TripPlanTag.where(tag_id: ids).select(:trip_plan_id))
+  }
+
+  # 予算で絞る。数字なら「その金額以下」、"over"なら「BUDGET_STEP_MAXより上」（未指定なら絞らない）
+  BUDGET_STEP_MAX = 80_000
+  scope :by_budget, ->(value) {
+    if value.blank? then all
+    elsif value.to_s == "over" then where("budget > ?", BUDGET_STEP_MAX)
+    else where(budget: ..value.to_i)
+    end
+  }
+
+  # 旅行日数で絞る。LONG_DAYS日以上は「長め」としてまとめる（未指定なら絞らない）
+  LONG_DAYS = 4
+  scope :by_days, ->(days) {
+    if days.blank? then all
+    elsif days.to_i >= LONG_DAYS then where(days: LONG_DAYS..)
+    else where(days: days.to_i)
+    end
+  }
+
   private
 
   # 削除予定ではないスポットだけを取り出す

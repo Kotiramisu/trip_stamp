@@ -1,5 +1,6 @@
 # Trip Stamp
 
+🔗 **公開URL**：https://trip-stamp.onrender.com
 
 ## 1. アプリ紹介
 

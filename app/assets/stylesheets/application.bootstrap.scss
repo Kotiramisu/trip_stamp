@@ -104,6 +104,13 @@ body {
   color: #40596A;
 }
 
+// 予算・日数などの情報のラベルの色（ベージュ）
+.pill-info {
+  background-color: var(--beige);
+  border-color: transparent;
+  color: var(--brown);
+}
+
 // 詳細画面の、予算・日数・訪問時期を表す白いカード
 .info-card {
   height: 100%;

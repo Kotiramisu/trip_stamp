@@ -39,6 +39,8 @@ class TripPlansController < ApplicationController
 
   def update
     if @trip_plan.update(trip_plan_params)
+      # 「削除する」にチェックがあり、新しい画像を選んでいないときだけ、画像を外す
+      @trip_plan.image.purge_later if params[:remove_image] == "1" && params.dig(:trip_plan, :image).blank?
       redirect_to trip_plan_path(@trip_plan), notice: "旅プランを更新しました"
     else
       render :edit, status: :unprocessable_content

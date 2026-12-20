@@ -5,8 +5,10 @@ class TripPlansController < ApplicationController
   before_action :set_my_trip_plan, only: [ :edit, :update, :destroy ]
 
   def index
-    # 投稿者もまとめて読み込み、新しい順に並べる
-    @trip_plans = TripPlan.includes(:user, :prefectures, :tags, trip_plan_spots: :spot).order(created_at: :desc).page(params[:page]).per(9)
+    # 検索条件があれば絞り込み、投稿者もまとめて読み込み、新しい順に並べる
+    @trip_plans = TripPlan.by_prefectures(params[:prefecture_ids])
+    .includes(:user, :prefectures, :tags, trip_plan_spots: :spot)
+    .order(created_at: :desc).page(params[:page]).per(9)
   end
 
   def show

@@ -6,6 +6,12 @@
     <%= f.text_field :title, class: "form-control", placeholder: "例：京都の寺めぐり1泊2日" %>
   </div>
 
+  <div class="mb-3">
+    <%= f.label :image, class: "form-label" %>
+    <%= f.file_field :image, class: "form-control", accept: "image/jpeg,image/png,image/webp" %>
+    <div class="form-text">JPEG・PNG・WebP、5MBまで。旅の写真を1枚選べます（任意）。</div>
+  </div>
+
   <div class="row g-2 mb-3">
     <div class="col-4">
       <%= f.select :days, (1..14).map { |day| [ "#{day}日間", day ] }, { include_blank: "旅行日数" }, class: "form-select", "aria-label": "旅行日数" %>

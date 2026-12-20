@@ -41,8 +41,8 @@
                 <%= image_tag "trip-stamp-logo.svg", alt: "", width: 72, class: "rounded-3" %>
               <% end %>
               <% if prefecture_names.any? %>
-                <span class="badge position-absolute bottom-0 end-0 m-2" style="background-color: var(--ivory); color: var(--brown);">
-                  <%= prefecture_names.first %><%= "ほか#{prefecture_names.size - 1}" if prefecture_names.size > 1 %>
+                <span class="badge rounded-pill pill-prefecture position-absolute bottom-0 end-0 m-2">
+                 <%= prefecture_names.first %><%= "ほか#{prefecture_names.size - 1}" if prefecture_names.size > 1 %>
                 </span>
               <% end %>
             </div>
@@ -58,10 +58,10 @@
                 <% if tags.any? %>
                   <div class="d-flex flex-wrap gap-1 mb-1">
                     <% tags.first(3).each do |tag| %>
-                      <span class="pill pill-sm"><%= tag.name %></span>
+                      <span class="pill pill-sm pill-tag"><%= tag.name %></span>
                     <% end %>
                     <% if tags.size > 3 %>
-                      <span class="pill pill-sm">+<%= tags.size - 3 %></span>
+                      <span class="pill pill-sm pill-tag">+<%= tags.size - 3 %></span>
                     <% end %>
                   </div>
                 <% end %>

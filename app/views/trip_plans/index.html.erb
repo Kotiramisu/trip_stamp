@@ -1,8 +1,19 @@
 <div class="container py-5">
   <h1 class="h3 fw-bold text-center mb-4">旅プラン一覧</h1>
 
-  <% if @trip_plans.empty? %>
-    <p class="text-center">まだ投稿がありません。</p>
+  <%= form_with url: trip_plans_path, method: :get, class: "bg-sage rounded-3 p-3 mb-4" do %>
+    <p class="fw-bold mb-2">都道府県で探す</p>
+    <%= render "prefecture_picker", name: "prefecture_ids[]", selected_ids: Array(params[:prefecture_ids]).map(&:to_i) %>
+    <div class="mt-3">
+      <%= submit_tag "検索する", name: nil, class: "btn btn-sm btn-brown" %>
+      <%= link_to "条件をクリア", trip_plans_path, class: "btn btn-sm btn-link" %>
+    </div>
+  <% end %>
+
+    <% if @trip_plans.empty? %>
+    <p class="text-center">
+      <%= params[:prefecture_ids].present? ? "条件に合うプランが見つかりませんでした。" : "まだ投稿がありません。" %>
+    </p>
   <% else %>
     <div class="row row-cols-1 row-cols-md-3 g-4">
       <% @trip_plans.each do |trip_plan| %>

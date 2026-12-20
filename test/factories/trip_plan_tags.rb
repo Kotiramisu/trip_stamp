@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :trip_plan_tag do
-    trip_plan { nil }
-    tag { nil }
+    trip_plan
+    tag
   end
 end

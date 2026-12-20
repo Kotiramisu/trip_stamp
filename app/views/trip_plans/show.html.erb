@@ -3,7 +3,7 @@
     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
       <h1 class="h3 fw-bold mb-0"><%= @trip_plan.title %></h1>
       <% @trip_plan.prefectures.sort_by(&:id).each do |prefecture| %>
-        <span class="pill"><%= prefecture.name %></span>
+        <span class="pill pill-prefecture"><%= prefecture.name %></span>
       <% end %>
     </div>
     <p class="small mb-3">
@@ -26,7 +26,7 @@
           <% if @trip_plan.tags.any? %>
       <div class="d-flex flex-wrap gap-1 mt-3">
         <% @trip_plan.tags.sort_by(&:id).each do |tag| %>
-          <span class="pill"><%= tag.name %></span>
+          <span class="pill pill-tag"><%= tag.name %></span>
         <% end %>
       </div>
     <% end %>

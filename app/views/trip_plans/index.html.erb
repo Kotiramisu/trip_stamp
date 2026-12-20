@@ -24,8 +24,20 @@
               </div>
               <p class="card-text mb-2">予算：<%= number_with_delimiter(trip_plan.budget) %>円／<%= trip_plan.days %>日間</p>
               <%= render "card_spots", trip_plan: trip_plan %>
-              <p class="card-text small text-end mt-auto mb-0">投稿者：<%= trip_plan.user.username %></p>
-            </div>
+              <% tags = trip_plan.tags.sort_by(&:id) %>
+              <div class="mt-auto">
+                <% if tags.any? %>
+                  <div class="d-flex flex-wrap gap-1 mb-1">
+                    <% tags.first(3).each do |tag| %>
+                      <span class="pill pill-sm"><%= tag.name %></span>
+                    <% end %>
+                    <% if tags.size > 3 %>
+                      <span class="pill pill-sm">+<%= tags.size - 3 %></span>
+                    <% end %>
+                  </div>
+                <% end %>
+                <p class="card-text small text-end mb-0">投稿者：<%= trip_plan.user.username %></p>
+              </div>            </div>
           </div>
         </div>
       <% end %>

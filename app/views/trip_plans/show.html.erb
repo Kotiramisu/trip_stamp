@@ -23,6 +23,13 @@
         <dt class="small">訪問時期</dt>
         <dd class="fw-bold mb-0"><%= @trip_plan.visited_year %>年<%= @trip_plan.visited_month %>月</dd>
       </div>
+          <% if @trip_plan.tags.any? %>
+      <div class="d-flex flex-wrap gap-1 mt-3">
+        <% @trip_plan.tags.sort_by(&:id).each do |tag| %>
+          <span class="pill"><%= tag.name %></span>
+        <% end %>
+      </div>
+    <% end %>
     </dl>
   </div>
 

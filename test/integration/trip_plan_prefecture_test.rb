@@ -10,13 +10,14 @@ class TripPlanPrefectureIntegrationTest < ActionDispatch::IntegrationTest
     @plan_params = { title: "旅のテスト", budget: 1000, days: 1, visited_year: 2026, visited_month: 4 }
   end
 
-  test "投稿画面に、地方のボタンが表示される" do
+    test "投稿画面に、地方のボタンが表示される" do
     sign_in @user
 
     get new_trip_plan_path
 
-    assert_select "button.dropdown-toggle", 6
-    assert_select "button.dropdown-toggle", text: "関東"
+    Prefecture::REGIONS.each_key do |region|
+      assert_select "button.dropdown-toggle", text: region
+    end
   end
 
   test "都道府県を複数選んで投稿できる" do

@@ -19,11 +19,11 @@ class TripPlanPrefectureTest < ActiveSupport::TestCase
   end
 
   test "プランを削除すると、つなぎの行も消えて都道府県は残る" do
-    record = create(:trip_plan_prefecture)
+    plan = create(:trip_plan)
 
     assert_difference "TripPlanPrefecture.count", -1 do
       assert_no_difference "Prefecture.count" do
-        record.trip_plan.reload.destroy!
+        plan.reload.destroy!
       end
     end
   end

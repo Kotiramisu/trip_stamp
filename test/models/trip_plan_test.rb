@@ -36,4 +36,8 @@ class TripPlanTest < ActiveSupport::TestCase
       plan.user.destroy
     end
   end
+
+  test "都道府県が1つもないと無効" do
+    assert build(:trip_plan, prefectures: []).invalid?
+  end
 end

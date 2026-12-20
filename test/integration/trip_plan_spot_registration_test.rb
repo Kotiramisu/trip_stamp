@@ -6,7 +6,7 @@ class TripPlanSpotRegistrationTest < ActionDispatch::IntegrationTest
   setup do
     @user = create(:user)
     sign_in @user
-    @plan_params = { title: "京都の旅", budget: "", days: 1, visited_year: 2026, visited_month: 4 }
+    @plan_params = { title: "京都の旅", budget: "", days: 1, visited_year: 2026, visited_month: 4, prefecture_ids: [ create(:prefecture).id ] }
   end
 
   test "スポットを入力順に保存し、空の欄は無視して、予算に合計が入る" do

@@ -10,27 +10,43 @@
       投稿者：<%= @trip_plan.user.username %>（<%= @trip_plan.created_at.strftime("%Y年%-m月%-d日") %>投稿）
     </p>
 
-    <dl class="row row-cols-3 g-2 mb-0">
+        <div class="row row-cols-3 g-2">
       <div class="col">
-        <dt class="small">予算（1人）</dt>
-        <dd class="fw-bold mb-0"><%= number_with_delimiter(@trip_plan.budget) %>円</dd>
+        <div class="info-card">
+          <div class="info-card-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.136.326A1.5 1.5 0 0 1 14 1.78V3h.5A1.5 1.5 0 0 1 16 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 13.5v-9a1.5 1.5 0 0 1 1.432-1.499zM5.562 3H13V1.78a.5.5 0 0 0-.621-.484zM1.5 4a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5z"/></svg>
+            予算（1人）
+          </div>
+          <div class="info-card-value"><%= number_with_delimiter(@trip_plan.budget) %>円</div>
+        </div>
       </div>
       <div class="col">
-        <dt class="small">旅行日数</dt>
-        <dd class="fw-bold mb-0"><%= @trip_plan.days %>日間</dd>
+        <div class="info-card">
+          <div class="info-card-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 7a1 1 0 0 1 1-1h5v2h-5a1 1 0 0 1-1-1M1 9h4a1 1 0 0 1 0 2H1z"/><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/></svg>
+            旅行日数
+          </div>
+          <div class="info-card-value"><%= @trip_plan.days %>日間</div>
+        </div>
       </div>
       <div class="col">
-        <dt class="small">訪問時期</dt>
-        <dd class="fw-bold mb-0"><%= @trip_plan.visited_year %>年<%= @trip_plan.visited_month %>月</dd>
+        <div class="info-card">
+          <div class="info-card-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2M1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857z"/><path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>
+            訪問時期
+          </div>
+          <div class="info-card-value"><%= @trip_plan.visited_year %>年<%= @trip_plan.visited_month %>月</div>
+        </div>
       </div>
-          <% if @trip_plan.tags.any? %>
+    </div>
+
+    <% if @trip_plan.tags.any? %>
       <div class="d-flex flex-wrap gap-1 mt-3">
         <% @trip_plan.tags.sort_by(&:id).each do |tag| %>
           <span class="pill pill-tag"><%= tag.name %></span>
         <% end %>
       </div>
     <% end %>
-    </dl>
   </div>
 
   <% if @trip_plan.image.attached? %>

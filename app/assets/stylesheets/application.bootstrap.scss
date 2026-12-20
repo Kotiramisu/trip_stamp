@@ -136,3 +136,14 @@ body {
 .search-form .btn-chip {
   background-color: #fff;
 }
+
+// 検索欄の予算・日数の選択欄も、ボタンと同じ縁取りと文字色にする
+.search-form .form-select {
+  border-color: var(--beige);
+  color: var(--brown);
+}
+
+.search-form .form-select:focus {
+  border-color: var(--brown);
+  box-shadow: none;
+}

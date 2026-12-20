@@ -33,6 +33,10 @@
     </dl>
   </div>
 
+  <% if @trip_plan.image.attached? %>
+    <%= image_tag @trip_plan.image, alt: @trip_plan.title, class: "w-100 rounded-3 mb-4", style: "max-height: 360px; object-fit: cover;" %>
+  <% end %>
+
   <% if @trip_plan.trip_plan_spots.any? %>
     <h2 class="h5 fw-bold">訪れたスポット</h2>
     <% by_day = @trip_plan.trip_plan_spots.to_a.each.with_index(1).group_by { |record, _number| record.day_number || 1 } %>

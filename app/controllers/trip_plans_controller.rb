@@ -10,13 +10,14 @@ class TripPlansController < ApplicationController
       .by_tags(params[:tag_ids])
       .by_budget(params[:budget])
       .by_days(params[:days])
+      .with_attached_image
       .includes(:user, :prefectures, :tags, trip_plan_spots: :spot)
       .order(created_at: :desc).page(params[:page]).per(9)
   end
 
   def show
     # URLのidに対応するプランを1件取り出す
-    @trip_plan = TripPlan.includes(:prefectures, :tags, trip_plan_spots: :spot).find(params[:id])
+    @trip_plan = TripPlan.with_attached_image.includes(:prefectures, :tags, trip_plan_spots: :spot).find(params[:id])
   end
 
   def new
@@ -38,6 +39,8 @@ class TripPlansController < ApplicationController
 
   def update
     if @trip_plan.update(trip_plan_params)
+      # 「削除する」にチェックがあり、新しい画像を選んでいないときだけ、画像を外す
+      @trip_plan.image.purge_later if params[:remove_image] == "1" && params.dig(:trip_plan, :image).blank?
       redirect_to trip_plan_path(@trip_plan), notice: "旅プランを更新しました"
     else
       render :edit, status: :unprocessable_content
@@ -59,7 +62,7 @@ class TripPlansController < ApplicationController
   # フォームから受け取っていい項目を限定する
   def trip_plan_params
     params.expect(trip_plan: [
-      :title, :budget, :days, :visited_year, :visited_month, :body, prefecture_ids: [], tag_ids: [],
+      :title, :budget, :days, :visited_year, :visited_month, :body, :image, prefecture_ids: [], tag_ids: [],
       trip_plan_spots_attributes: [ [ :id, :spot_name, :day_number, :transport, :transport_cost, :stay_duration, :cost, :_destroy ] ]
     ])
   end

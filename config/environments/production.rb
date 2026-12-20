@@ -36,8 +36,8 @@ Rails.application.configure do
   # config.action_dispatch.x_sendfile_header = "X-Sendfile" # for Apache
   # config.action_dispatch.x_sendfile_header = "X-Accel-Redirect" # for NGINX
 
-  # Store uploaded files on the local file system (see config/storage.yml for options).
-  config.active_storage.service = :local
+  # アップロードされた画像は、Cloudflare R2に保存する（config/storage.yml を参照）
+  config.active_storage.service = :cloudflare_r2
 
   # Mount Action Cable outside main process or domain.
   # config.action_cable.mount_path = nil

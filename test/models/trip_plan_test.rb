@@ -126,4 +126,31 @@ class TripPlanTest < ActiveSupport::TestCase
 
     assert_equal 2, TripPlan.by_days("").count
   end
+
+  test "画像は、なくても有効" do
+    assert build(:trip_plan).valid?
+  end
+
+  test "JPEG画像を付けられる" do
+    plan = build(:trip_plan)
+    plan.image.attach(io: StringIO.new("dummy"), filename: "a.jpg", content_type: "image/jpeg")
+
+    assert plan.valid?
+  end
+
+  test "画像以外のファイルは無効" do
+    plan = build(:trip_plan)
+    plan.image.attach(io: StringIO.new("dummy"), filename: "a.pdf", content_type: "application/pdf")
+
+    assert plan.invalid?
+    assert_includes plan.errors[:image], "はJPEG・PNG・WebPの形式にしてください"
+  end
+
+  test "5MBを超える画像は無効" do
+    plan = build(:trip_plan)
+    plan.image.attach(io: StringIO.new("a" * (5.megabytes + 1)), filename: "big.png", content_type: "image/png")
+
+    assert plan.invalid?
+    assert_includes plan.errors[:image], "は5MB以下にしてください"
+  end
 end

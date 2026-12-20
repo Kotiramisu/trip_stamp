@@ -6,6 +6,7 @@ class TripPlan < ApplicationRecord
   has_many :prefectures, through: :trip_plan_prefectures
   has_many :trip_plan_tags, dependent: :destroy
   has_many :tags, through: :trip_plan_tags
+  has_one_attached :image
 
   # プランと一緒にスポットも保存する。何も書かれていない新しい欄は無視する
   accepts_nested_attributes_for :trip_plan_spots, allow_destroy: true,
@@ -24,6 +25,7 @@ class TripPlan < ApplicationRecord
                             inclusion: { in: 1..12 }
   validates :body, length: { maximum: 2000 }
   validates :prefectures, presence: true
+  validate :validate_image
 
   # 選んだ都道府県のどれか1つでも含むプランに絞る（未選択なら絞らない）
   scope :by_prefectures, ->(ids) {
@@ -56,6 +58,17 @@ class TripPlan < ApplicationRecord
   }
 
   private
+
+    IMAGE_TYPES = %w[image/jpeg image/png image/webp].freeze
+  MAX_IMAGE_SIZE = 5.megabytes
+
+  # 画像は、JPEG・PNG・WebPで5MB以下だけ受け付ける
+  def validate_image
+    return unless image.attached?
+
+    errors.add(:image, "はJPEG・PNG・WebPの形式にしてください") unless IMAGE_TYPES.include?(image.content_type)
+    errors.add(:image, "は5MB以下にしてください") if image.byte_size > MAX_IMAGE_SIZE
+  end
 
   # 削除予定ではないスポットだけを取り出す
   def active_spots

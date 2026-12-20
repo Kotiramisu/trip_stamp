@@ -89,3 +89,17 @@ body {
   padding: 0 0.5rem;
   font-size: 0.7rem;
 }
+
+// タグのラベルの色（テラコッタ）
+.pill-tag {
+  background-color: #E8BFA9;
+  border-color: transparent;
+  color: #634537;
+}
+
+// 都道府県のラベルの色（くすみブルー）
+.pill-prefecture {
+  background-color: #D6E4ED;
+  border-color: transparent;
+  color: #40596A;
+}

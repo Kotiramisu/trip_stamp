@@ -34,8 +34,12 @@
         <% prefecture_names = trip_plan.prefectures.sort_by(&:id).map(&:name) %>
         <div class="col">
           <div class="card h-100">
-            <div class="bg-sage text-center py-4 card-img-top position-relative">
-              <%= image_tag "trip-stamp-logo.svg", alt: "", width: 72, class: "rounded-3" %>
+            <div class="bg-sage card-img-top position-relative overflow-hidden d-flex align-items-center justify-content-center" style="height: 160px;">
+              <% if trip_plan.image.attached? %>
+                <%= image_tag trip_plan.image, alt: trip_plan.title, class: "w-100 h-100", style: "object-fit: cover;" %>
+              <% else %>
+                <%= image_tag "trip-stamp-logo.svg", alt: "", width: 72, class: "rounded-3" %>
+              <% end %>
               <% if prefecture_names.any? %>
                 <span class="badge position-absolute bottom-0 end-0 m-2" style="background-color: var(--ivory); color: var(--brown);">
                   <%= prefecture_names.first %><%= "ほか#{prefecture_names.size - 1}" if prefecture_names.size > 1 %>

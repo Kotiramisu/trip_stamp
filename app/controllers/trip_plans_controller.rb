@@ -10,6 +10,7 @@ class TripPlansController < ApplicationController
       .by_tags(params[:tag_ids])
       .by_budget(params[:budget])
       .by_days(params[:days])
+      .with_attached_image
       .includes(:user, :prefectures, :tags, trip_plan_spots: :spot)
       .order(created_at: :desc).page(params[:page]).per(9)
   end

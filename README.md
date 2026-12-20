@@ -1,5 +1,6 @@
 # Trip Stamp
 
+🔗 **公開URL**：https://trip-stamp.onrender.com
 
 ## 1. アプリ紹介
 
@@ -11,6 +12,26 @@
 
 トリスタは、旅行する人同士が実体験を共有し、新しい旅との出会いを生み出すサービスを目指します。
 
+## 画面イメージ
+
+### 旅プラン一覧
+都道府県・テーマタグ・予算・旅行日数を組み合わせて検索できます。
+
+![旅プラン一覧](docs/images/index.jpg)
+
+### 検索（テーマタグの選択）
+![検索](docs/images/search.png)
+
+### 旅プラン詳細
+予算・旅行日数・訪問時期を一目で確認でき、訪れたスポットを日ごとに見られます。
+
+![旅プラン詳細](docs/images/show.jpg)
+
+### 旅プランの投稿
+![旅プラン投稿](docs/images/post.png)
+
+### ログイン
+![ログイン](docs/images/login.png)
 
 ## 2. このアイデアはどこから生まれたか
 
@@ -113,14 +134,17 @@ SNS等で気になる観光スポットを見つけ旅行に行きたいと考�
 
 ## 7. アプリの実装について
 
-### MVPで作る機能
+### MVPで実装した機能
 
-- ユーザー認証
-- 旅行プランのCRUD
-- テーマタグ
-- タグ検索・条件検索
-- 予算表示
-- 旅行日数
+- ユーザー認証（新規登録・ログイン・ログアウト）
+- 旅行プランの投稿・編集・削除・一覧・詳細表示
+  - 訪問スポットを日ごとに登録（滞在時間・移動手段・費用・交通費）
+  - 予算（1人あたり）と旅行日数の表示（予算が未入力なら、スポットの費用と交通費の合計を自動入力）
+  - プランの画像アップロード（Cloudflare R2に保存）
+- 都道府県の選択（地方ごとに選べる）
+- テーマタグ（複数選択）
+- 旅行プランの検索（都道府県・テーマタグ・予算・旅行日数の組み合わせ）
+- ページネーション（1ページ9件）
 
 ### 今後の追加機能
 
@@ -192,16 +216,25 @@ MVPリリースでは地域を選択後にテーマタグ、予算、旅行日�
 
 ## 10. 技術スタック
 
-### 10-1. 使用予定の技術
+### 10-1. 使用技術
 
-- フレームワーク：Ruby on Rails
-- DB：PostgreSQL / Neon
-- デプロイ先：Render
-- 使用予定ライブラリ：
-- Devise（ユーザー認証）
-- Active Storage（画像アップロード）
-- Google Maps JavaScript API（地図表示）（本リリース）
-- Google Places API（スポット検索・情報取得）（本リリース）
+- 言語・フレームワーク：Ruby 3.3 / Ruby on Rails 8.1
+- DB：PostgreSQL（開発）/ Neon（本番）
+- フロントエンド：Bootstrap 5 / Hotwire（Turbo・Stimulus）/ esbuild / Sass
+- ライブラリ：
+  - Devise（ユーザー認証）
+  - Active Storage（画像アップロード）
+  - kaminari（ページネーション）
+  - rails-i18n / devise-i18n（日本語化）
+- 画像ストレージ：Cloudflare R2（本番）
+- テスト・品質管理：Minitest / FactoryBot / SimpleCov / RuboCop
+- CI：GitHub Actions
+- 開発環境：Docker Compose
+- デプロイ先：Render（Docker）
+
+#### 本リリースで追加予定
+- Google Maps JavaScript API（地図表示）
+- Google Places API（スポット検索・情報取得）
 
 ---
 

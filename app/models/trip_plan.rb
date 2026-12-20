@@ -58,7 +58,7 @@ class TripPlan < ApplicationRecord
   }
 
   private
-  
+
     IMAGE_TYPES = %w[image/jpeg image/png image/webp].freeze
   MAX_IMAGE_SIZE = 5.megabytes
 

@@ -1,6 +1,11 @@
 <div class="container py-5" style="max-width: 720px;">
-  <div class="mb-4">
-        <h1 class="h3 fw-bold mb-1"><%= @trip_plan.title %></h1>
+    <div class="mb-4">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+      <h1 class="h3 fw-bold mb-0"><%= @trip_plan.title %></h1>
+      <% @trip_plan.prefectures.sort_by(&:id).each do |prefecture| %>
+        <span class="pill"><%= prefecture.name %></span>
+      <% end %>
+    </div>
     <p class="small mb-3">
       投稿者：<%= @trip_plan.user.username %>（<%= @trip_plan.created_at.strftime("%Y年%-m月%-d日") %>投稿）
     </p>

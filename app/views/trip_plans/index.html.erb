@@ -10,8 +10,10 @@
     </div>
   <% end %>
 
-  <% if @trip_plans.empty? %>
-    <p class="text-center">まだ投稿がありません。</p>
+    <% if @trip_plans.empty? %>
+    <p class="text-center">
+      <%= params[:prefecture_ids].present? ? "条件に合うプランが見つかりませんでした。" : "まだ投稿がありません。" %>
+    </p>
   <% else %>
     <div class="row row-cols-1 row-cols-md-3 g-4">
       <% @trip_plans.each do |trip_plan| %>

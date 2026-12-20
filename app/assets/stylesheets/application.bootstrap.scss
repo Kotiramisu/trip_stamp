@@ -103,3 +103,24 @@ body {
   border-color: transparent;
   color: #40596A;
 }
+
+// 詳細画面の、予算・日数・訪問時期を表す白いカード
+.info-card {
+  height: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #fff;
+  border-radius: 0.75rem;
+  color: var(--brown);
+}
+
+.info-card-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.info-card-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+}

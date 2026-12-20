@@ -1,0 +1,18 @@
+<%# 地方ごとのドロップダウンで、都道府県を選ぶ部品。name：入力欄の名前、selected_ids：選択済みのID %>
+<% prefectures = Prefecture.all.index_by(&:name) %>
+<div class="d-flex flex-wrap gap-2">
+  <% Prefecture::REGIONS.each do |region, names| %>
+    <% records = prefectures.values_at(*names).compact %>
+    <div class="dropdown region-dropdown">
+      <button type="button" class="btn btn-sm btn-chip dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><%= region %></button>
+      <div class="dropdown-menu p-2" style="min-width: 280px;">
+        <div class="d-flex flex-wrap gap-1">
+          <% records.each do |prefecture| %>
+            <%= check_box_tag name, prefecture.id, selected_ids.include?(prefecture.id), id: "prefecture_#{prefecture.id}", class: "btn-check" %>
+            <%= label_tag "prefecture_#{prefecture.id}", prefecture.name, class: "btn btn-sm btn-chip" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -31,17 +31,19 @@
     <% by_day = @trip_plan.trip_plan_spots.to_a.each.with_index(1).group_by { |record, _number| record.day_number || 1 } %>
 
     <div class="row <%= by_day.size > 1 ? "row-cols-1 row-cols-md-2" : "row-cols-1" %> g-3 mb-4">
-      <% by_day.sort.each do |day, records| %>
+          <% by_day.sort.each do |day, records| %>
+        <% first_record = records.first.first %>
         <div class="col">
-          <h3 class="h6 fw-bold"><%= day %>日目</h3>
-                  <% records.each do |record, number| %>
-            <% if number > 1 || record.transport.present? || record.transport_cost %>
-              <div class="small text-center mb-2">
-                ↓　<%= record.transport %>
-                <% if record.transport_cost %>
-                  <%= number_with_delimiter(record.transport_cost) %>円
-                <% end %>
-              </div>
+          <h3 class="h6 fw-bold d-flex justify-content-between align-items-baseline">
+            <span><%= day %>日目</span>
+            <span class="small fw-normal">
+              <%= render("transport", record: first_record) if first_record.transport.present? || first_record.transport_cost %>
+            </span>
+          </h3>
+
+          <% records.each_with_index do |(record, number), index| %>
+            <% if index > 0 %>
+              <div class="small text-center mb-2"><%= render "transport", record: record %></div>
             <% end %>
 
             <div class="bg-sage rounded-4 p-3 mb-2">

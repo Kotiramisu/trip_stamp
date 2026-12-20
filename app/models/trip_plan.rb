@@ -2,6 +2,8 @@ class TripPlan < ApplicationRecord
   belongs_to :user
   has_many :trip_plan_spots, -> { order(:visit_order) }, dependent: :destroy
   has_many :spots, through: :trip_plan_spots
+  has_many :trip_plan_prefectures, dependent: :destroy
+  has_many :prefectures, through: :trip_plan_prefectures
 
   # プランと一緒にスポットも保存する。何も書かれていない新しい欄は無視する
   accepts_nested_attributes_for :trip_plan_spots, allow_destroy: true,

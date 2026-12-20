@@ -6,12 +6,12 @@ class TripPlansController < ApplicationController
 
   def index
     # 投稿者もまとめて読み込み、新しい順に並べる
-    @trip_plans = TripPlan.includes(:user, trip_plan_spots: :spot).order(created_at: :desc).page(params[:page]).per(9)
+    @trip_plans = TripPlan.includes(:user, :prefectures, trip_plan_spots: :spot).order(created_at: :desc).page(params[:page]).per(9)
   end
 
   def show
     # URLのidに対応するプランを1件取り出す
-    @trip_plan = TripPlan.includes(trip_plan_spots: :spot).find(params[:id])
+    @trip_plan = TripPlan.includes(:prefectures, trip_plan_spots: :spot).find(params[:id])
   end
 
   def new
@@ -54,7 +54,7 @@ class TripPlansController < ApplicationController
   # フォームから受け取っていい項目を限定する
   def trip_plan_params
     params.expect(trip_plan: [
-      :title, :budget, :days, :visited_year, :visited_month, :body,
+      :title, :budget, :days, :visited_year, :visited_month, :body, prefecture_ids: [],
       trip_plan_spots_attributes: [ [ :id, :spot_name, :day_number, :transport, :transport_cost, :stay_duration, :cost, :_destroy ] ]
     ])
   end

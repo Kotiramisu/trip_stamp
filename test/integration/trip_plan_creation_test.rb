@@ -6,13 +6,15 @@ class TripPlanCreationTest < ActionDispatch::IntegrationTest
 
   setup do
     @user = create(:user)
+    @prefecture = create(:prefecture)
     @valid_params = {
       title: "京都の寺めぐり",
       budget: 30000,
       days: 2,
       visited_year: 2026,
       visited_month: 4,
-      body: "楽しかったです。"
+      body: "楽しかったです。",
+      prefecture_ids: [ @prefecture.id ]
     }
   end
 

@@ -18,8 +18,30 @@
     </div>
   </div>
 
+    <h2 class="h5 fw-bold mt-4">訪れた都道府県</h2>
+  <p class="small">複数選べます。</p>
+
+  <% prefectures = Prefecture.all.index_by(&:name) %>
+  <%= hidden_field_tag "trip_plan[prefecture_ids][]", "" %>
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <% Prefecture::REGIONS.each do |region, names| %>
+      <% records = prefectures.values_at(*names).compact %>
+      <div class="dropdown region-dropdown">
+        <button type="button" class="btn btn-sm btn-chip dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><%= region %></button>
+        <div class="dropdown-menu p-2" style="min-width: 280px;">
+          <div class="d-flex flex-wrap gap-1">
+            <% records.each do |prefecture| %>
+              <%= check_box_tag "trip_plan[prefecture_ids][]", prefecture.id, f.object.prefecture_ids.include?(prefecture.id), id: "prefecture_#{prefecture.id}", class: "btn-check" %>
+              <%= label_tag "prefecture_#{prefecture.id}", prefecture.name, class: "btn btn-sm btn-chip" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
   <h2 class="h5 fw-bold mt-4">訪れたスポット</h2>
-  <p class="small">行った順に入力してください。移動手段と移動の金額は、<strong>前の場所からそのスポットまで</strong>の分です。</p>
+  <p class="small">移動手段と移動の金額は、<strong>前の場所からそのスポットまで</strong>の分です。</p>
   
   <div data-spots-target="rows">
     <%= f.fields_for :trip_plan_spots do |spot_form| %>

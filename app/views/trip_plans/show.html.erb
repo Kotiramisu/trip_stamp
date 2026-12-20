@@ -1,6 +1,11 @@
 <div class="container py-5" style="max-width: 720px;">
-  <div class="mb-4">
-        <h1 class="h3 fw-bold mb-1"><%= @trip_plan.title %></h1>
+    <div class="mb-4">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+      <h1 class="h3 fw-bold mb-0"><%= @trip_plan.title %></h1>
+      <% @trip_plan.prefectures.sort_by(&:id).each do |prefecture| %>
+        <span class="pill"><%= prefecture.name %></span>
+      <% end %>
+    </div>
     <p class="small mb-3">
       投稿者：<%= @trip_plan.user.username %>（<%= @trip_plan.created_at.strftime("%Y年%-m月%-d日") %>投稿）
     </p>
@@ -26,17 +31,19 @@
     <% by_day = @trip_plan.trip_plan_spots.to_a.each.with_index(1).group_by { |record, _number| record.day_number || 1 } %>
 
     <div class="row <%= by_day.size > 1 ? "row-cols-1 row-cols-md-2" : "row-cols-1" %> g-3 mb-4">
-      <% by_day.sort.each do |day, records| %>
+          <% by_day.sort.each do |day, records| %>
+        <% first_record = records.first.first %>
         <div class="col">
-          <h3 class="h6 fw-bold"><%= day %>日目</h3>
-                  <% records.each do |record, number| %>
-            <% if number > 1 || record.transport.present? || record.transport_cost %>
-              <div class="small text-center mb-2">
-                ↓　<%= record.transport %>
-                <% if record.transport_cost %>
-                  <%= number_with_delimiter(record.transport_cost) %>円
-                <% end %>
-              </div>
+          <h3 class="h6 fw-bold d-flex justify-content-between align-items-baseline">
+            <span><%= day %>日目</span>
+            <span class="small fw-normal">
+              <%= render("transport", record: first_record) if first_record.transport.present? || first_record.transport_cost %>
+            </span>
+          </h3>
+
+          <% records.each_with_index do |(record, number), index| %>
+            <% if index > 0 %>
+              <div class="small text-center mb-2"><%= render "transport", record: record %></div>
             <% end %>
 
             <div class="bg-sage rounded-4 p-3 mb-2">

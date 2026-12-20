@@ -89,3 +89,61 @@ body {
   padding: 0 0.5rem;
   font-size: 0.7rem;
 }
+
+// タグのラベルの色（テラコッタ）
+.pill-tag {
+  background-color: #E8BFA9;
+  border-color: transparent;
+  color: #634537;
+}
+
+// 都道府県のラベルの色（くすみブルー）
+.pill-prefecture {
+  background-color: #D6E4ED;
+  border-color: transparent;
+  color: #40596A;
+}
+
+// 予算・日数などの情報のラベルの色（ベージュ）
+.pill-info {
+  background-color: var(--beige);
+  border-color: transparent;
+  color: var(--brown);
+}
+
+// 詳細画面の、予算・日数・訪問時期を表す白いカード
+.info-card {
+  height: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #fff;
+  border-radius: 0.75rem;
+  color: var(--brown);
+}
+
+.info-card-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.info-card-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+// 一覧の検索欄の中のボタンは、白にそろえる（選んだものは今までどおり茶色）
+.search-form .btn-chip {
+  background-color: #fff;
+}
+
+// 検索欄の予算・日数の選択欄も、ボタンと同じ縁取りと文字色にする
+.search-form .form-select {
+  border-color: var(--beige);
+  color: var(--brown);
+}
+
+.search-form .form-select:focus {
+  border-color: var(--brown);
+  box-shadow: none;
+}

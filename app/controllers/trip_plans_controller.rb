@@ -54,7 +54,7 @@ class TripPlansController < ApplicationController
   # フォームから受け取っていい項目を限定する
   def trip_plan_params
     params.expect(trip_plan: [
-      :title, :budget, :days, :visited_year, :visited_month, :body, prefecture_ids: [],
+      :title, :budget, :days, :visited_year, :visited_month, :body, prefecture_ids: [], tags_ids: [],
       trip_plan_spots_attributes: [ [ :id, :spot_name, :day_number, :transport, :transport_cost, :stay_duration, :cost, :_destroy ] ]
     ])
   end

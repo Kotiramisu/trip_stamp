@@ -40,6 +40,22 @@
     <% end %>
   </div>
 
+    <h2 class="h5 fw-bold mt-4">テーマタグ</h2>
+  <p class="small">旅の特徴を選んでください。複数選べます。</p>
+
+  <%= hidden_field_tag "trip_plan[tag_ids][]", "" %>
+  <div class="dropdown region-dropdown mb-4">
+    <button type="button" class="btn btn-sm btn-chip dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">タグを選ぶ</button>
+    <div class="dropdown-menu p-2" style="min-width: 280px;">
+      <div class="d-flex flex-wrap gap-1">
+        <% Tag.order(:id).each do |tag| %>
+          <%= check_box_tag "trip_plan[tag_ids][]", tag.id, f.object.tag_ids.include?(tag.id), id: "tag_#{tag.id}", class: "btn-check" %>
+          <%= label_tag "tag_#{tag.id}", tag.name, class: "btn btn-sm btn-chip" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
   <h2 class="h5 fw-bold mt-4">訪れたスポット</h2>
   <p class="small">移動手段と移動の金額は、<strong>前の場所からそのスポットまで</strong>の分です。</p>
   

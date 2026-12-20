@@ -1,8 +1,8 @@
 <div class="container py-5">
   <h1 class="h3 fw-bold text-center mb-4">旅プラン一覧</h1>
 
-      <%= form_with url: trip_plans_path, method: :get, class: "bg-sage rounded-3 p-3 mb-4" do %>
-    <div class="d-flex flex-wrap align-items-center gap-2">
+  <%= form_with url: trip_plans_path, method: :get, class: "search-form bg-white rounded-3 p-3 mb-4" do %>
+      <div class="d-flex flex-wrap align-items-center gap-2">
       <%= render "prefecture_picker", name: "prefecture_ids[]", selected_ids: Array(params[:prefecture_ids]).map(&:to_i) %>
       <%= render "tag_picker", name: "tag_ids[]", selected_ids: Array(params[:tag_ids]).map(&:to_i) %>
       <%= select_tag :budget,

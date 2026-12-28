@@ -74,4 +74,4 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "aws-sdk-s3", "~> 1.249", require: false
+gem "aws-sdk-s3", "~> 1.250", require: false
